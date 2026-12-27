@@ -29,8 +29,8 @@ const asResults = <T extends Record<string, unknown>>(rows: T[]): Results =>
     fields: Object.keys(rows[0] ?? {}).map((name) => ({ name, dataTypeID: 0 })),
   }) as unknown as Results;
 
-const createDb = (handler: (sql: string) => Promise<Results>) => ({
-  query: vi.fn(handler),
+const createDb = (handler: (sql: string) => Results) => ({
+  query: vi.fn((sql: string) => Promise.resolve(handler(sql))),
 });
 
 const asDatabaseClient = (db: MockDb) =>
@@ -42,7 +42,7 @@ beforeEach(() => {
 
 describe("listTables", () => {
   it("returns plain table name array", async () => {
-    const db = createDb(async () =>
+    const db = createDb(() =>
       asResults([{ table_name: "users" }, { table_name: "orders" }])
     );
 

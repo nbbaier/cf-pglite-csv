@@ -4,6 +4,7 @@ import {
   type ChangeEvent,
   type DragEvent,
   type HTMLAttributes,
+  type RefObject,
   useId,
   useRef,
   useState,

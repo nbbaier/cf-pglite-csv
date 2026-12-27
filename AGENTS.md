@@ -28,6 +28,7 @@ Use Bun by default. Prefer `bun run <script>` over `npm run <script>`.
 - Preview built app: `bun run preview`
 - Test: `bun run test`
 - Single test file: `bun run test -- <filename>`
+- Type check: `bun run typecheck`
 - Lint: `bun run lint`
 - Format: `bun run format`
 - Check lint/format/code quality: `bun run check`

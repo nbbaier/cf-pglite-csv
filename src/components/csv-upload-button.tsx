@@ -2,6 +2,7 @@ import { Upload } from "lucide-react";
 import {
   type ChangeEvent,
   type ReactNode,
+  type RefObject,
   useId,
   useRef,
   useState,

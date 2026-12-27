@@ -17,6 +17,7 @@
     "check:fix": "biome check --write .",
     "preview": "vite preview",
     "test": "vitest",
+    "typecheck": "tsc --noEmit",
     "fix": "ultracite fix"
   },
   "dependencies": {
